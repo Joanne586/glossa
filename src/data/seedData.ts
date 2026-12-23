@@ -1,0 +1,256 @@
+import { GlossaDatabase } from '../types/linguistics';
+import { todayIsoDate } from '../utils/srs';
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export function createSeedDatabase(): GlossaDatabase {
+  const now = Date.now();
+
+  return {
+    version: 1,
+    activeLanguageId: 'lang-yor',
+    languages: [
+      {
+        id: 'lang-yor',
+        name: 'Yorùbá',
+        isoCode: 'yor',
+        family: 'Niger-Congo · Volta-Niger',
+        region: 'Southwest Nigeria / Benin',
+        createdAt: now - 14 * DAY_MS,
+      },
+      {
+        id: 'lang-que',
+        name: 'Cusco Quechua',
+        isoCode: 'quz',
+        family: 'Quechuan · Southern',
+        region: 'Cusco Highlands, Peru',
+        createdAt: now - 7 * DAY_MS,
+      },
+    ],
+    entries: [
+      // Yorùbá sample fieldwork lexicon
+      {
+        id: 'yor-1',
+        languageId: 'lang-yor',
+        headword: 'ilé',
+        ipa: '/ī.lé/',
+        partOfSpeech: 'noun',
+        gloss: 'house, home',
+        notes:
+          'Mid-High tone pattern. Compare with ìlẹ̀ "ground/land" (Low-Low) as a classic tonal minimal pair.',
+        speaker: 'A. Adébáyọ̀',
+        location: 'Ìbàdàn',
+        tags: ['kinship & home', 'tone pair'],
+        srs: { reps: 1, intervalDays: 1, easeFactor: 2.5, dueAt: now - 2 * 60 * 60 * 1000, lastReviewedAt: now - DAY_MS, lapses: 0 },
+        createdAt: now - 12 * DAY_MS,
+        updatedAt: now - DAY_MS,
+      },
+      {
+        id: 'yor-2',
+        languageId: 'lang-yor',
+        headword: 'ọmọ',
+        ipa: '/ɔ̄.mɔ̄/',
+        partOfSpeech: 'noun',
+        gloss: 'child, offspring',
+        notes:
+          'Often compounds productively: ọmọ-ilé (child of the house / student or resident). Subdot indicates open-mid back vowel [ɔ].',
+        speaker: 'A. Adébáyọ̀',
+        location: 'Ìbàdàn',
+        tags: ['kinship & home', 'core'],
+        srs: { reps: 3, intervalDays: 16, easeFactor: 2.6, dueAt: now + 10 * DAY_MS, lastReviewedAt: now - 2 * DAY_MS, lapses: 0 },
+        createdAt: now - 11 * DAY_MS,
+        updatedAt: now - 2 * DAY_MS,
+      },
+      {
+        id: 'yor-3',
+        languageId: 'lang-yor',
+        headword: 'gbọ́',
+        ipa: '/ɡ͡bɔ́/',
+        partOfSpeech: 'verb',
+        gloss: 'to hear, understand',
+        notes:
+          'Labial-velar voiced plosive [ɡ͡b] — co-articulated simultaneously with double closure, not a cluster.',
+        speaker: 'F. Ògúndípẹ̀',
+        location: 'Abẹ́òkúta',
+        tags: ['phonetics', 'perception'],
+        srs: { reps: 0, intervalDays: 0, easeFactor: 2.5, dueAt: now - 60 * 1000, lapses: 0 },
+        createdAt: now - 10 * DAY_MS,
+        updatedAt: now - 10 * DAY_MS,
+      },
+      {
+        id: 'yor-4',
+        languageId: 'lang-yor',
+        headword: 'ọjà',
+        ipa: '/ɔ̄.dʒà/',
+        partOfSpeech: 'noun',
+        gloss: 'market',
+        notes:
+          'Mid-Low tone. Orthographic <j> represents voiced postalveolar affricate [dʒ].',
+        speaker: 'A. Adébáyọ̀',
+        location: 'Ìbàdàn',
+        tags: ['daily life', 'swadesh-ext'],
+        srs: { reps: 0, intervalDays: 0, easeFactor: 2.5, dueAt: now - 30 * 1000, lapses: 0 },
+        createdAt: now - 9 * DAY_MS,
+        updatedAt: now - 9 * DAY_MS,
+      },
+      {
+        id: 'yor-5',
+        languageId: 'lang-yor',
+        headword: 'dára',
+        ipa: '/dá.ɾā/',
+        partOfSpeech: 'verb',
+        gloss: 'to be good, fine',
+        notes:
+          'Stative/adjectival verb in Yorùbá; functions predicatively without a separate copula. Intervocalic <r> is typically an alveolar tap [ɾ].',
+        speaker: 'F. Ògúndípẹ̀',
+        location: 'Abẹ́òkúta',
+        tags: ['stative', 'grammar'],
+        srs: { reps: 2, intervalDays: 4, easeFactor: 2.5, dueAt: now - 4 * 60 * 60 * 1000, lastReviewedAt: now - 4 * DAY_MS, lapses: 0 },
+        createdAt: now - 8 * DAY_MS,
+        updatedAt: now - 4 * DAY_MS,
+      },
+      {
+        id: 'yor-6',
+        languageId: 'lang-yor',
+        headword: 'ẹ̀kọ́',
+        ipa: '/ɛ̀.kɔ́/',
+        partOfSpeech: 'noun',
+        gloss: 'lesson, education',
+        notes:
+          'Derived from kọ́ "to teach/learn" via the nominalizing prefix ẹ̀-. Great illustration of ATR vowel harmony ([ɛ] + [ɔ]).',
+        speaker: 'A. Adébáyọ̀',
+        location: 'Ìbàdàn',
+        tags: ['morphology', 'ATR harmony'],
+        srs: { reps: 0, intervalDays: 0, easeFactor: 2.5, dueAt: now - 10 * 1000, lapses: 0 },
+        createdAt: now - 5 * DAY_MS,
+        updatedAt: now - 5 * DAY_MS,
+      },
+
+      // Cusco Quechua sample fieldwork lexicon
+      {
+        id: 'que-1',
+        languageId: 'lang-que',
+        headword: 'wasi',
+        ipa: '/ˈwa.si/',
+        partOfSpeech: 'noun',
+        gloss: 'house',
+        notes:
+          'Penultimate stress is regular. Agglutinative suffixes stack neatly: wasi-yki-kuna-pi "in your houses".',
+        speaker: 'R. Quispe',
+        location: 'Urubamba',
+        tags: ['morphology', 'core'],
+        srs: { reps: 1, intervalDays: 1, easeFactor: 2.5, dueAt: now - 1000, lastReviewedAt: now - DAY_MS, lapses: 0 },
+        createdAt: now - 7 * DAY_MS,
+        updatedAt: now - DAY_MS,
+      },
+      {
+        id: 'que-2',
+        languageId: 'lang-que',
+        headword: 'yachay',
+        ipa: '/ˈja.tʃaj/',
+        partOfSpeech: 'verb',
+        gloss: 'to know, learn',
+        notes:
+          'Citation form includes the infinitive suffix -y. Stem yacha- combines with -chi- (causative) -> yachachiy "to teach".',
+        speaker: 'R. Quispe',
+        location: 'Urubamba',
+        tags: ['causative', 'core'],
+        srs: { reps: 0, intervalDays: 0, easeFactor: 2.5, dueAt: now - 2000, lapses: 0 },
+        createdAt: now - 6 * DAY_MS,
+        updatedAt: now - 6 * DAY_MS,
+      },
+      {
+        id: 'que-3',
+        languageId: 'lang-que',
+        headword: 'qhari',
+        ipa: '/ˈχa.ɾi/',
+        partOfSpeech: 'noun',
+        gloss: 'man',
+        notes:
+          'Initial <qh> is an aspirated uvular stop/fricative depending on speaker; triggers lowering of adjacent /i, u/ toward [e, o].',
+        speaker: 'M. Mamani',
+        location: 'Pisac',
+        tags: ['phonetics', 'uvular'],
+        srs: { reps: 0, intervalDays: 0, easeFactor: 2.5, dueAt: now - 3000, lapses: 0 },
+        createdAt: now - 5 * DAY_MS,
+        updatedAt: now - 5 * DAY_MS,
+      },
+      {
+        id: 'que-4',
+        languageId: 'lang-que',
+        headword: 'sumaq',
+        ipa: '/ˈsu.maχ/',
+        partOfSpeech: 'adj',
+        gloss: 'beautiful, delicious',
+        notes:
+          'Used for both visual beauty and good-tasting food. Final <q> realized as uvular fricative [χ].',
+        speaker: 'M. Mamani',
+        location: 'Pisac',
+        tags: ['evaluation', 'core'],
+        srs: { reps: 3, intervalDays: 18, easeFactor: 2.65, dueAt: now + 12 * DAY_MS, lastReviewedAt: now - 2 * DAY_MS, lapses: 0 },
+        createdAt: now - 4 * DAY_MS,
+        updatedAt: now - 2 * DAY_MS,
+      },
+    ],
+    texts: [
+      {
+        id: 'txt-yor-1',
+        languageId: 'lang-yor',
+        title: 'Going to the market',
+        speaker: 'A. Adébáyọ̀',
+        context: 'Everyday elicitation — progressive aspect marking with ń.',
+        lines: [
+          {
+            id: 'line-y1',
+            tokens: [
+              { id: 't1', surface: 'Ó', morpheme: 'ó', gloss: '3SG.SBJ' },
+              { id: 't2', surface: 'ń', morpheme: 'ń', gloss: 'PROG' },
+              { id: 't3', surface: 'lọ', morpheme: 'lọ', gloss: 'go' },
+              { id: 't4', surface: 'sí', morpheme: 'sí', gloss: 'LOC' },
+              { id: 't5', surface: 'ọjà.', morpheme: 'ọjà', gloss: 'market' },
+            ],
+            freeTranslation: 'She/he is going to the market.',
+          },
+          {
+            id: 'line-y2',
+            tokens: [
+              { id: 't6', surface: 'Ọmọ', morpheme: 'ọmọ', gloss: 'child' },
+              { id: 't7', surface: 'náà', morpheme: 'náà', gloss: 'DEF' },
+              { id: 't8', surface: 'gbọ́', morpheme: 'gbọ́', gloss: 'hear' },
+              { id: 't9', surface: 'ẹ̀kọ́', morpheme: 'ẹ̀-kọ́', gloss: 'NMLZ-teach' },
+              { id: 't10', surface: 'dára.', morpheme: 'dára', gloss: 'be.good' },
+            ],
+            freeTranslation: 'The child understood the lesson well.',
+          },
+        ],
+        createdAt: now - 6 * DAY_MS,
+        updatedAt: now - 6 * DAY_MS,
+      },
+      {
+        id: 'txt-que-1',
+        languageId: 'lang-que',
+        title: 'Possessive plural locative',
+        speaker: 'R. Quispe',
+        context: 'Morphology elicitation demonstrating agglutinative suffix order.',
+        lines: [
+          {
+            id: 'line-q1',
+            tokens: [
+              { id: 'qt1', surface: 'Wasiykikunapi', morpheme: 'wasi-yki-kuna-pi', gloss: 'house-2SG.POSS-PL-LOC' },
+              { id: 'qt2', surface: 'yachachini.', morpheme: 'yacha-chi-ni', gloss: 'know-CAUS-1SG' },
+            ],
+            freeTranslation: 'I teach in your houses.',
+          },
+        ],
+        createdAt: now - 3 * DAY_MS,
+        updatedAt: now - 3 * DAY_MS,
+      },
+    ],
+    stats: {
+      totalReviews: 14,
+      reviewedToday: 0,
+      lastReviewDate: todayIsoDate(),
+      streakDays: 3,
+    },
+  };
+}
