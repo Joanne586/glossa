@@ -5,7 +5,7 @@ Your codebase, icons, feature graphic, Privacy Policy, permissions, and `eas.jso
 ## 1. Personalize Before First Upload (One-Time)
 - [ ] In `app.json`, confirm or change `"android.package": "com.glossaapp.fieldwork"` to a unique reverse-DNS ID you own (cannot be changed after first Play Console upload!).
 - [x] Support email set to `joanneezeh2023@gmail.com` in `play-store/privacy-policy.html`, `play-store/STORE_LISTING.md`, and the in-app Privacy Policy modal.
-- [ ] Host `play-store/privacy-policy.html` at a public HTTPS URL (e.g., GitHub Pages or Netlify).
+- [x] Privacy Policy hosted on GitHub Pages: `https://joanne586.github.io/glossa/privacy-policy.html`
 
 ## 2. Build the Signed Release Bundle (`.aab`) with Expo EAS
 Because this Linux VM does not ship with the Android NDK (required to compile React Native 0.88 native C++ modules locally), build the signed `.aab` using Expo's cloud builder (free tier works great):

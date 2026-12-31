@@ -61,7 +61,7 @@ PRIVACY BY DESIGN
 
 ## App Content & Data Safety Answers
 - **Support email:** `joanneezeh2023@gmail.com`
-- **Privacy policy URL:** Host `play-store/privacy-policy.html` (e.g., GitHub Pages, Netlify, or your website) and paste the HTTPS URL into Play Console.
+- **Privacy policy URL:** `https://joanne586.github.io/glossa/privacy-policy.html` *(hosted via GitHub Pages from `docs/`)*
 - **Data collection:** Does your app collect or share any of the required user data types? → **No**
   *(Audio recordings are captured strictly at the user's request and remain solely on the user's device; nothing is transmitted off-device to any server or third party.)*
 - **Permissions declared:**
