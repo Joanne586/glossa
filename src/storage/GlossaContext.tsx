@@ -21,7 +21,8 @@ import { createSeedDatabase } from '../data/seedData';
 import { createInitialSRS, scheduleNextReview, todayIsoDate } from '../utils/srs';
 import { deleteAudioClipIfOwned } from '../utils/audioStorage';
 
-const STORAGE_KEY = '@glossa/database_v1';
+const STORAGE_KEY = '@glossa/database_v2';
+const LEGACY_STORAGE_KEY = '@glossa/database_v1';
 
 export interface EntryInput {
   id?: string;
@@ -61,6 +62,7 @@ interface GlossaContextValue {
   activeEntries: LexiconEntry[];
   activeTexts: InterlinearText[];
   setActiveLanguage: (languageId: string) => void;
+  completeOnboarding: () => void;
   addLanguage: (input: LanguageInput) => LanguageProject;
   deleteLanguage: (languageId: string) => void;
   saveEntry: (input: EntryInput) => LexiconEntry;
@@ -84,7 +86,7 @@ export const GlossaProvider: React.FC<{ children: React.ReactNode }> = ({
   const [ready, setReady] = useState(false);
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Hydrate offline database on launch
+  // Hydrate offline database on launch (with safe v1 -> v2 merge)
   useEffect(() => {
     let mounted = true;
     (async () => {
@@ -103,7 +105,35 @@ export const GlossaProvider: React.FC<{ children: React.ReactNode }> = ({
               };
             }
             setDb(parsed);
+            return;
           }
+        }
+
+        const legacyRaw = await AsyncStorage.getItem(LEGACY_STORAGE_KEY);
+        if (legacyRaw && mounted) {
+          const legacy = JSON.parse(legacyRaw) as GlossaDatabase;
+          const seed = createSeedDatabase();
+          const existingLangIds = new Set(seed.languages.map((l) => l.id));
+          const existingEntryIds = new Set(seed.entries.map((e) => e.id));
+          const existingTextIds = new Set(seed.texts.map((t) => t.id));
+          const merged: GlossaDatabase = {
+            ...seed,
+            hasSelectedLanguage: false,
+            languages: [
+              ...(legacy.languages || []).filter((l) => !existingLangIds.has(l.id)),
+              ...seed.languages,
+            ],
+            entries: [
+              ...(legacy.entries || []).filter((e) => !existingEntryIds.has(e.id)),
+              ...seed.entries,
+            ],
+            texts: [
+              ...(legacy.texts || []).filter((t) => !existingTextIds.has(t.id)),
+              ...seed.texts,
+            ],
+            stats: legacy.stats ?? seed.stats,
+          };
+          setDb(merged);
         }
       } catch {
         // Fallback to seed data if storage is unavailable or corrupted
@@ -150,6 +180,10 @@ export const GlossaProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const setActiveLanguage = useCallback((languageId: string) => {
     setDb((prev) => ({ ...prev, activeLanguageId: languageId }));
+  }, []);
+
+  const completeOnboarding = useCallback(() => {
+    setDb((prev) => ({ ...prev, hasSelectedLanguage: true }));
   }, []);
 
   const addLanguage = useCallback((input: LanguageInput): LanguageProject => {
@@ -366,6 +400,7 @@ export const GlossaProvider: React.FC<{ children: React.ReactNode }> = ({
       activeEntries,
       activeTexts,
       setActiveLanguage,
+      completeOnboarding,
       addLanguage,
       deleteLanguage,
       saveEntry,
@@ -382,6 +417,7 @@ export const GlossaProvider: React.FC<{ children: React.ReactNode }> = ({
       activeEntries,
       activeTexts,
       setActiveLanguage,
+      completeOnboarding,
       addLanguage,
       deleteLanguage,
       saveEntry,

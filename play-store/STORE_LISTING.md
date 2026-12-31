@@ -38,7 +38,7 @@ Paste any utterance to auto-tokenize into editable surface, morpheme, and GLOSS 
 Reinforce documented vocabulary with built-in SM-2 flashcards (Again, Hard, Good, Easy) featuring Word → Gloss and Gloss → Word directions, interval previews, and a 4-option multiple-choice recognition quiz.
 
 • Multi-Language Projects & Open Exports
-Organize fieldwork across multiple languages (includes starter Yorùbá and Cusco Quechua examples). Export anytime via Android's share sheet as:
+Choose from 7 diverse starter languages (Swahili, Igbo, Hausa, Yorùbá, Cusco Quechua, Japanese, and Arabic) or create unlimited projects for any language or dialect — switch anytime with one tap from the header. Export via Android's share sheet as:
   — JSON (full structured archive backup)
   — CSV (UTF-8 spreadsheet for Excel, Sheets, or FLEx)
   — LaTeX gb4e (\gll interlinear gloss examples for papers)

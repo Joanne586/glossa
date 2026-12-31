@@ -5,6 +5,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GlossaProvider, useGlossa } from './src/storage/GlossaContext';
 import { AppNavigator } from './src/navigation/AppNavigator';
 import { ErrorBoundary } from './src/components/ErrorBoundary';
+import { WelcomeLanguageModal } from './src/components/WelcomeLanguageModal';
 import { colors } from './src/theme';
 
 const RootContent: React.FC = () => {
@@ -22,6 +23,7 @@ const RootContent: React.FC = () => {
     <>
       <StatusBar style="dark" />
       <AppNavigator />
+      <WelcomeLanguageModal />
     </>
   );
 };

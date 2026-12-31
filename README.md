@@ -17,7 +17,7 @@ An offline-first **React Native / Expo (SDK 58)** mobile app for iOS and Android
   - Interactive 4-option multiple-choice recall quiz.
 - **Offline-First Projects & Archive (`src/screens/ProjectsScreen.tsx`)**
   - Persists locally via `AsyncStorage` — works completely offline in the field.
-  - Preloaded with realistic **Yorùbá (`yor`)** and **Cusco Quechua (`quz`)** sample datasets.
+  - Preloaded with **7 diverse starter languages** across 5 families (**Swahili, Igbo, Hausa, Yorùbá, Cusco Quechua, Japanese, Arabic**), plus a first-run language picker and a tappable header switcher so you can work on any language.
   - Built-in **JSON**, **CSV (RFC 4180)**, and **LaTeX (`gb4e`)** file exporters via native Android/iOS share sheet (`expo-sharing`).
   - In-app **Privacy Policy & Offline Guarantee** modal.
   - Global `ErrorBoundary` crash recovery and Android hardware Back handling during review sessions.

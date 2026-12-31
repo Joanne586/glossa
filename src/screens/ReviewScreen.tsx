@@ -18,6 +18,7 @@ import {
   previewIntervalLabel,
 } from '../utils/srs';
 import { AudioPlayChip } from '../components/AudioPlayChip';
+import { LanguageSwitcherButton } from '../components/LanguageSwitcherButton';
 
 type StudyMode = 'dashboard' | 'flashcards' | 'quiz';
 type Direction = 'headword-to-gloss' | 'gloss-to-headword';
@@ -447,10 +448,7 @@ export const ReviewScreen: React.FC = () => {
       <ScrollView contentContainerStyle={styles.dashboard}>
         <View style={styles.header}>
           <View>
-            <View style={styles.langRow}>
-              <Text style={styles.langIso}>{activeLanguage.isoCode.toUpperCase()}</Text>
-              <Text style={styles.langName}>{activeLanguage.name}</Text>
-            </View>
+            <LanguageSwitcherButton />
             <Text style={styles.title}>Spaced Review</Text>
           </View>
           <View style={styles.streakBadge}>

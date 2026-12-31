@@ -20,6 +20,7 @@ import { colors, fonts, radii, spacing } from '../theme';
 import { getMasteryStage, isDue } from '../utils/srs';
 import { AudioPlayChip } from '../components/AudioPlayChip';
 import { EntryModal } from '../components/EntryModal';
+import { LanguageSwitcherButton } from '../components/LanguageSwitcherButton';
 
 export const LexiconScreen: React.FC = () => {
   const { activeLanguage, activeEntries, saveEntry, deleteEntry } = useGlossa();
@@ -155,10 +156,7 @@ export const LexiconScreen: React.FC = () => {
     <SafeAreaView style={styles.safe} edges={['top']}>
       <View style={styles.header}>
         <View>
-          <View style={styles.langPill}>
-            <Text style={styles.langIso}>{activeLanguage.isoCode.toUpperCase()}</Text>
-            <Text style={styles.langName}>{activeLanguage.name}</Text>
-          </View>
+          <LanguageSwitcherButton />
           <Text style={styles.title}>Field Lexicon</Text>
         </View>
         <View style={styles.offlineBadge}>

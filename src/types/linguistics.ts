@@ -142,6 +142,7 @@ export interface ReviewStats {
 
 export interface GlossaDatabase {
   version: number;
+  hasSelectedLanguage?: boolean;
   activeLanguageId: string;
   languages: LanguageProject[];
   entries: LexiconEntry[];

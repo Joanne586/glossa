@@ -121,7 +121,7 @@ export const ProjectsScreen: React.FC = () => {
   const handleReset = () => {
     Alert.alert(
       'Reset sample data?',
-      'Restore the original Yorùbá and Cusco Quechua fieldwork datasets?',
+      'Restore all 7 starter sample languages (Swahili, Igbo, Hausa, Yorùbá, Cusco Quechua, Japanese, and Arabic)?',
       [
         { text: 'Cancel', style: 'cancel' },
         { text: 'Reset', style: 'destructive', onPress: resetDemoData },

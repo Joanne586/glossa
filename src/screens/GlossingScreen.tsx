@@ -14,6 +14,7 @@ import { colors, fonts, radii, spacing } from '../theme';
 import { InterlinearBlock } from '../components/InterlinearBlock';
 import { AudioPlayChip } from '../components/AudioPlayChip';
 import { TextEditorModal } from '../components/TextEditorModal';
+import { LanguageSwitcherButton } from '../components/LanguageSwitcherButton';
 
 export const GlossingScreen: React.FC = () => {
   const { activeLanguage, activeTexts, saveText, deleteText } = useGlossa();
@@ -78,10 +79,7 @@ export const GlossingScreen: React.FC = () => {
     <SafeAreaView style={styles.safe} edges={['top']}>
       <View style={styles.header}>
         <View>
-          <View style={styles.langRow}>
-            <Text style={styles.langIso}>{activeLanguage.isoCode.toUpperCase()}</Text>
-            <Text style={styles.langName}>{activeLanguage.name}</Text>
-          </View>
+          <LanguageSwitcherButton />
           <Text style={styles.title}>Interlinear Glosses</Text>
         </View>
         <View style={styles.leipzigBadge}>
