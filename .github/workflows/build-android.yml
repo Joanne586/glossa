@@ -1,0 +1,114 @@
+name: Build Android (EAS)
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: 'preview = installable APK for phone testing, production = signed .aab for Google Play'
+        required: true
+        type: choice
+        default: preview
+        options:
+          - preview
+          - production
+      project_id:
+        description: 'Optional: Expo Project ID (leave blank to auto-create/link @your-account/glossa)'
+        required: false
+        type: string
+        default: ''
+
+jobs:
+  build-android:
+    name: Queue EAS Android Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify EXPO_TOKEN secret is configured
+        run: |
+          if [ -z "${{ secrets.EXPO_TOKEN }}" ]; then
+            echo "::error::Missing EXPO_TOKEN secret. Add it under Settings → Secrets and variables → Actions → New repository secret."
+            exit 1
+          fi
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up Expo & EAS CLI
+        uses: expo/expo-github-action@v9
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Check authenticated Expo account
+        run: |
+          ACCOUNT=$(eas whoami | tail -n 1 | tr -d '[:space:]')
+          echo "Authenticated as Expo account: $ACCOUNT"
+          echo "EXPO_ACCOUNT=$ACCOUNT" >> "$GITHUB_ENV"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check and run expo-doctor
+        run: |
+          npx tsc --noEmit
+          npx expo-doctor
+
+      - name: Link Expo project (no laptop needed)
+        env:
+          INPUT_PROJECT_ID: ${{ inputs.project_id }}
+        run: |
+          HAS_ID=$(node -e "const cfg = require('./app.json'); console.log(cfg?.expo?.extra?.eas?.projectId || '');")
+          if [ -n "$HAS_ID" ]; then
+            echo "Using existing projectId from app.json: $HAS_ID"
+          elif [ -n "$INPUT_PROJECT_ID" ]; then
+            eas init --id "$INPUT_PROJECT_ID" --non-interactive --force
+          else
+            eas init --account "$EXPO_ACCOUNT" --non-interactive --force
+          fi
+          PROJECT_ID=$(node -e "const cfg = require('./app.json'); console.log(cfg?.expo?.extra?.eas?.projectId || '');")
+          echo "EAS_PROJECT_ID=$PROJECT_ID" >> "$GITHUB_ENV"
+          echo "Linked Expo Project ID: $PROJECT_ID"
+
+      - name: Queue Android build on Expo EAS
+        env:
+          EAS_NO_VCS: '1'
+          BUILD_PROFILE: ${{ inputs.profile }}
+        run: |
+          eas build --platform android --profile "$BUILD_PROFILE" --non-interactive --no-wait --json > build-result.json || {
+            echo "JSON output unavailable; retrying standard output..."
+            eas build --platform android --profile "$BUILD_PROFILE" --non-interactive --no-wait
+            exit 0
+          }
+          cat build-result.json
+          BUILD_URL=$(node -e "
+            const fs = require('fs');
+            const raw = fs.readFileSync('build-result.json', 'utf8');
+            const parsed = JSON.parse(raw);
+            const item = Array.isArray(parsed) ? parsed[0] : parsed;
+            const fallback = 'https://expo.dev/accounts/' + process.env.EXPO_ACCOUNT + '/projects/glossa/builds';
+            if (item && item.buildDetailsPageUrl) {
+              console.log(item.buildDetailsPageUrl);
+            } else if (item && item.id) {
+              console.log(fallback + '/' + item.id);
+            } else {
+              console.log(fallback);
+            }
+          ")
+          {
+            echo "### Glossa Android Build Queued ($BUILD_PROFILE)"
+            echo ""
+            echo "- **Track & download your file:** $BUILD_URL"
+            echo "- **Project ID:** \`$EAS_PROJECT_ID\`"
+            echo "- **Signing:** EAS automatically creates and privately stores your Android upload keystore on your Expo account."
+            if [ "$BUILD_PROFILE" = "preview" ]; then
+              echo "- **Output:** Installable \`.apk\` (use this to test Glossa on your phone and capture Play Store screenshots)."
+            else
+              echo "- **Output:** Signed \`.aab\` (upload this file directly in Google Play Console)."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
