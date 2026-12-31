@@ -47,7 +47,16 @@ jobs:
 
       - name: Check authenticated Expo account
         run: |
-          ACCOUNT=$(eas whoami | tail -n 1 | tr -d '[:space:]')
+          WHOAMI_OUT=$(eas whoami)
+          echo "$WHOAMI_OUT"
+          if echo "$WHOAMI_OUT" | grep -qi "Role: Viewer"; then
+            echo "::error::Your EXPO_TOKEN has 'Viewer' permission. On expo.dev → Access tokens, use a Personal Access Token OR set the robot token role to 'Admin' (or 'Developer'), then update the EXPO_TOKEN secret in GitHub."
+            exit 1
+          fi
+          ACCOUNT=$(echo "$WHOAMI_OUT" | grep -E '^[[:space:]]*•' | head -n 1 | sed -E 's/^[[:space:]]*•[[:space:]]*//; s/[[:space:]]*\(.*$//' | tr -d '[:space:]')
+          if [ -z "$ACCOUNT" ]; then
+            ACCOUNT=$(echo "$WHOAMI_OUT" | head -n 1 | sed -E 's/[[:space:]]*\(.*$//' | tr -d '[:space:]')
+          fi
           echo "Authenticated as Expo account: $ACCOUNT"
           echo "EXPO_ACCOUNT=$ACCOUNT" >> "$GITHUB_ENV"
 
