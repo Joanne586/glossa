@@ -469,6 +469,11 @@ export const ProjectsScreen: React.FC = () => {
             <Text style={styles.privacyPara}>
               When you tap Share to export JSON, CSV, or LaTeX files, the file is handed off only to the app you choose on Android or iOS. You can delete individual entries, language projects, or uninstall the app at any time to permanently erase all local data.
             </Text>
+
+            <Text style={styles.privacyHeading}>Contact</Text>
+            <Text style={styles.privacyPara}>
+              Questions or feedback? Reach out to joanneezeh2023@gmail.com.
+            </Text>
           </ScrollView>
         </SafeAreaView>
       </Modal>

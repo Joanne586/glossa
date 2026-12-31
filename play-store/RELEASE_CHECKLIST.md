@@ -4,7 +4,7 @@ Your codebase, icons, feature graphic, Privacy Policy, permissions, and `eas.jso
 
 ## 1. Personalize Before First Upload (One-Time)
 - [ ] In `app.json`, confirm or change `"android.package": "com.glossaapp.fieldwork"` to a unique reverse-DNS ID you own (cannot be changed after first Play Console upload!).
-- [ ] Edit `play-store/privacy-policy.html` to replace `[REPLACE_WITH_YOUR_SUPPORT_EMAIL]` with your real support email.
+- [x] Support email set to `joanneezeh2023@gmail.com` in `play-store/privacy-policy.html`, `play-store/STORE_LISTING.md`, and the in-app Privacy Policy modal.
 - [ ] Host `play-store/privacy-policy.html` at a public HTTPS URL (e.g., GitHub Pages or Netlify).
 
 ## 2. Build the Signed Release Bundle (`.aab`) with Expo EAS

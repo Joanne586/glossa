@@ -60,7 +60,8 @@ PRIVACY BY DESIGN
 - **Target age:** Everyone (13+ / General audience — does not target children specifically, collects no data)
 
 ## App Content & Data Safety Answers
-- **Privacy policy URL:** Host `play-store/privacy-policy.html` (e.g., GitHub Pages, Netlify, or your website) and paste the HTTPS URL into Play Console. Replace `[REPLACE_WITH_YOUR_SUPPORT_EMAIL]` first.
+- **Support email:** `joanneezeh2023@gmail.com`
+- **Privacy policy URL:** Host `play-store/privacy-policy.html` (e.g., GitHub Pages, Netlify, or your website) and paste the HTTPS URL into Play Console.
 - **Data collection:** Does your app collect or share any of the required user data types? → **No**
   *(Audio recordings are captured strictly at the user's request and remain solely on the user's device; nothing is transmitted off-device to any server or third party.)*
 - **Permissions declared:**
